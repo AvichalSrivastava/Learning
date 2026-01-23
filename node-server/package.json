@@ -4,7 +4,8 @@
   "description": "backend development with node express in typescript",
   "main": "server.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon --watch src/**/*.ts --exec npx tsx src/server.ts"
   },
   "keywords": [
     "backend",
@@ -14,11 +15,15 @@
   "author": "Avichal srivastava",
   "license": "ISC",
   "dependencies": {
-    "@types/express": "^5.0.3",
-    "@types/node": "^24.3.0",
+    "@aws-sdk/client-sqs": "^3.972.0",
+    "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "nodemon": "^3.1.10",
-    "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.9",
+    "tsx": "^4.21.0"
   }
 }
