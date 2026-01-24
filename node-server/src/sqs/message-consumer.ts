@@ -9,13 +9,13 @@ export const pollMessages = async () => {
   const params: ReceiveMessageCommandInput = {
     QueueUrl: SQS_QUEUE_URL,
     MaxNumberOfMessages: 10, // Receive up to 10 messages at a time
-    WaitTimeSeconds: 10,     // Use long polling for efficiency
+    WaitTimeSeconds: 20,     // Use long polling for efficiency
   };
   try {
     const command = new ReceiveMessageCommand(params);
     const data = await sqsClient.send(command);
     const messages = data.Messages;
-    
+
     if (messages && messages.length > 0) {
       for (const message of messages) {
         console.log("Processing message:", message.Body);
